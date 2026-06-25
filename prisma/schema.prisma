@@ -1,0 +1,87 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Customer {
+  id         String      @id @default(cuid())
+  name       String
+  address    String?
+  phone      String
+  email      String?
+  createdAt  DateTime    @default(now())
+  quotations Quotation[]
+}
+
+model Category {
+  id             String          @id @default(cuid())
+  name           String          @unique
+  products       Product[]
+  quotationItems QuotationItem[]
+}
+
+model Product {
+  id           String   @id @default(cuid())
+  categoryId   String
+  category     Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  name         String
+  defaultPrice Float
+  description  String?
+}
+
+model Quotation {
+  id              String          @id @default(cuid())
+  quotationNumber String          @unique
+  customerId      String
+  customer        Customer        @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  quotationDate   DateTime        @default(now())
+  validityText    String          @default("Quotation Valid For 48 Hours")
+  status          String          @default("FINAL") // "DRAFT" or "FINAL"
+  subtotal        Float
+  vatRate         Float           @default(0)
+  vatAmount       Float           @default(0)
+  taxRate         Float           @default(0)
+  taxAmount       Float           @default(0)
+  discount        Float           @default(0)
+  grandTotal      Float
+  items           QuotationItem[]
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+}
+
+model QuotationItem {
+  id          String    @id @default(cuid())
+  quotationId String
+  quotation   Quotation @relation(fields: [quotationId], references: [id], onDelete: Cascade)
+  categoryId  String
+  category    Category  @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  productName String
+  qty         Int
+  unitPrice   Float
+  total       Float
+}
+
+model Settings {
+  id          Int     @id @default(1)
+  companyName String  @default("Tech World BD")
+  address     String  @default("Shop-1015, Level-10, ECS Computer City Center (Multiplan Center), New Elephant Road, Dhaka - 1205")
+  email       String  @default("techworldbd2022@gmail.com")
+  phone       String  @default("01850-158889")
+  website     String  @default("www.techworld-bd.com")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  username  String   @unique
+  password  String
+  role      String   @default("sales") // "admin", "manager", "sales"
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

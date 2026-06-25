@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #09090b;
+    --foreground: #f4f4f5;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* ----------------------------------------------------
+   Print Media Optimization
+   ---------------------------------------------------- */
+@page {
+  size: A4;
+  margin: 0.2in !important;
+}
+
+@media print {
+  /* Hide all UI elements, layout scrollbars, navigation */
+  aside,
+  header,
+  button,
+  .no-print,
+  nav,
+  .action-bar {
+    display: none !important;
+  }
+
+  /* Reset outer layouts for page view */
+  html,
+  body,
+  main,
+  body > div,
+  body > div > div,
+  body > div > div > div {
+    background: #ffffff !important;
+    color: #000000 !important;
+    overflow: visible !important;
+    height: auto !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    position: static !important;
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  /* Target the A4 print container specifically */
+  .print-container {
+    width: 210mm !important;
+    min-height: 297mm !important;
+    margin: 0 auto !important;
+    border: none !important;
+    box-shadow: none !important;
+    page-break-after: avoid;
+    page-break-inside: avoid;
+    page-break-before: avoid;
+    display: block !important;
+    background: #ffffff !important;
+  }
+
+  /* Ensure colors and background-colors print exactly as styled */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+/* ----------------------------------------------------
+   Static Scoped Styles for PDF/Print Rendering
+   ---------------------------------------------------- */
+.print-container {
+  color: #18181b !important;
+}
+
+/* Map Tailwind font size classes to em units to scale automatically with container base font-size */
+.print-container .text-xs {
+  font-size: 1em !important;
+}
+
+.print-container .text-\[10px\] {
+  font-size: 0.83em !important;
+}
+
+.print-container .text-\[9px\] {
+  font-size: 0.75em !important;
+}
+
+.print-container .text-sm {
+  font-size: 1.16em !important;
+}
+
+.print-container .text-lg {
+  font-size: 1.33em !important;
+}
+
+.print-container .text-xl {
+  font-size: 1.5em !important;
+}
+
+.print-container .text-2xl {
+  font-size: 1.83em !important;
+}
+
+.print-container .customer-info-box {
+  background-color: #f4f4f5 !important;
+  border: 1px solid #e4e4e7 !important;
+}
+
+.print-container .validity-box {
+  background-color: #f4f4f5 !important;
+  border: 1px solid #e4e4e7 !important;
+}
+
+.print-container table thead tr {
+  background-color: #f4f4f5 !important;
+  border-top: 1px solid #d4d4d8 !important;
+  border-bottom: 1px solid #d4d4d8 !important;
+}
+
+.print-container table tbody tr {
+  border-bottom: 1px solid #e4e4e7 !important;
+}
+
+.print-container .signature-line {
+  border-top: 1px solid #a1a1aa !important;
+}
+
+.print-container .summary-divider {
+  border-top: 1px solid #e4e4e7 !important;
+}
+
